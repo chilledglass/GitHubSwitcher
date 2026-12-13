@@ -62,10 +62,16 @@ if [ -f "$configured" ]; then
         printf "Switched to %s profile!\n" "$firstProfile"
         git config --global user.name "$firstProfileName"
         git config --global user.email "$firstProfileEmail"
+        printf "Closing in 3 seconds... CTRL+C to cancel"
+        sleep 3
+        exit
     elif [ "$choice" == "$secondProfile" ]; then
         printf "Switched to %s profile!\n" "$secondProfile"
         git config --global user.name "$secondProfileName"
         git config --global user.email "$secondProfileEmail"
+        printf "Closing in 3 seconds... CTRL+C to cancel"
+        sleep 3
+        exit
     elif [ "$choice" == "edit" ] || [ "$choice" == "Edit" ] || [ "$choice" == "E" ] || [ "$choice" == "e" ]; then
         rm -f "$configured"
         exec bash "$0"
