@@ -1,6 +1,6 @@
 #!/bin/bash
 
-configured="/tmp/gitswitcherconfig.dat"
+configured="$HOME/.gitswitcherconfig.dat"
 
 if [ ! -f "$configured" ]; then
     printf "file doesnt exist!\n"
@@ -26,16 +26,21 @@ if [ ! -f "$configured" ]; then
     read -r confirm
 
     if [ "$confirm" == "Y" ] || [ "$confirm" == "y" ] || [ "$confirm" == "" ]; then
-        touch /tmp/gitswitcherconfig.dat
+        declare -p firstProfile firstProfileName firstProfileEmail secondProfile secondProfileName secondProfileEmail > "$configured"
+        printf "Saved config!\n"
     elif [ "$confirm" == "N" ] || [ "$confirm" == "n" ]; then
         printf "Please run the script again\n"
+        rm -f "$configured"
+        exit
     else
         printf "Invalid option!\n"
+        rm -f "$configured"
         exit
     fi
 fi
 
 if [ -f "$configured" ]; then
+    source "$configured"
     printf "\nCurrent username:\n"
     git config user.name
     printf "Current email:\n"
@@ -45,12 +50,12 @@ if [ -f "$configured" ]; then
 
     read -r choice
 
-    if [ "$choice" == "Personal" ] || [ "$choice" == "personal" ]; then 
-        printf "Switching to Personal profile\n"
+    if [ "$choice" == "$firstProfile" ]; then 
+        printf "Switching to %s profile\n" "$firstProfile"
         git config --global user.name "$firstProfileName"
         git config --global user.email "$firstProfileEmail"
-    elif [ "$choice" == "College" ] || [ "$choice" == "college" ]; then
-        printf "Switching to College profile\n"
+    elif [ "$choice" == "$secondProfile" ]; then
+        printf "Switching to %s profile\n" "$secondProfile"
         git config --global user.name "$secondProfileName"
         git config --global user.email "$secondProfileEmail"
     elif [ "$choice" == "" ]; then
