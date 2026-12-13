@@ -1,0 +1,1 @@
+<p>A simple bash script I created to help me switch between accounts for GitHub.</p>
